@@ -1,28 +1,265 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InkShadow AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InkShadow AI · 墨影 — AI 短视频作品</title>
+<meta name="description" content="InkShadow AI（墨影）：AI 动画短片与古风影像。静水秘境大冒险、风筝上的乘客、琵琶行、江月归舟。">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #0d1117; color: #e6edf3; font-family: sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-main { text-align: center; padding: 48px 24px; }
-h1 { font-size: 2.6rem; letter-spacing: .04em; }
-.subtitle { margin-top: 12px; color: #8b949e; font-size: 1.1rem; }
-ul { list-style: none; margin-top: 40px; }
-li { margin: 14px 0; font-size: 1.15rem; color: #c9d1d9; }
+:root{
+  --ink:#0d0f12; --ink2:#15181d; --paper:#ece5d8; --paper-dim:#b8b0a0;
+  --gold:#c9a45c; --cinnabar:#b03a2e; --line:rgba(236,229,216,.14);
+  --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:10;background:rgba(13,15,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--serif);font-size:20px;letter-spacing:.18em}
+.logo b{color:var(--gold);font-weight:600}
+.logo .seal{display:inline-block;background:var(--cinnabar);color:#fff;font-size:12px;letter-spacing:.1em;padding:2px 6px;border-radius:3px;margin-left:10px;vertical-align:2px}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--paper-dim)}
+.nav-links a{padding:10px 2px;transition:color .2s}
+.nav-links a:hover{color:var(--paper)}
+@media(max-width:640px){.nav-links{gap:16px;font-size:13px}}
+
+/* hero */
+.hero{position:relative;padding:168px 0 110px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 50% at 78% 8%,rgba(201,164,92,.14),transparent 60%),
+    radial-gradient(ellipse 60% 45% at 8% 90%,rgba(64,96,110,.20),transparent 60%),
+    linear-gradient(180deg,#101318,var(--ink))}
+.hero .vertical{position:absolute;right:5%;top:120px;writing-mode:vertical-rl;font-family:var(--serif);
+  letter-spacing:.55em;color:rgba(236,229,216,.34);font-size:15px}
+@media(max-width:760px){.hero .vertical{display:none}}
+.eyebrow{color:var(--gold);letter-spacing:.42em;font-size:13px;margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,7.5vw,76px);line-height:1.18;letter-spacing:.04em}
+h1 .thin{color:var(--paper-dim)}
+.hero p.lead{margin-top:26px;max-width:560px;color:var(--paper-dim);font-size:17px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 28px;border-radius:999px;
+  font-size:15px;letter-spacing:.08em;transition:transform .2s,background .2s,color .2s;cursor:pointer}
+.btn-solid{background:var(--gold);color:#171310;font-weight:600}
+.btn-solid:hover{background:#dcbc77;transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:36px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-meta div b{display:block;font-family:var(--serif);font-size:26px;color:var(--paper)}
+.hero-meta div span{font-size:13px;color:var(--paper-dim);letter-spacing:.14em}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+.sec-head .no{font-family:var(--serif);color:var(--cinnabar);font-size:15px;letter-spacing:.2em}
+h2{font-family:var(--serif);font-size:clamp(28px,4.5vw,40px);font-weight:600;letter-spacing:.06em}
+.sec-sub{color:var(--paper-dim);max-width:620px;margin-bottom:48px}
+
+/* works */
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.work{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink2);
+  transition:transform .25s,border-color .25s}
+.work:hover{transform:translateY(-4px);border-color:rgba(201,164,92,.45)}
+.work .poster{aspect-ratio:16/10;display:flex;align-items:flex-end;padding:20px;position:relative}
+.work .poster .pt{font-family:var(--serif);font-size:24px;letter-spacing:.1em;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.work .poster .tag{position:absolute;top:16px;left:16px;font-size:12px;letter-spacing:.22em;
+  background:rgba(13,15,18,.55);padding:4px 10px;border-radius:999px;color:var(--paper)}
+.p1{background:linear-gradient(150deg,#123a44,#0d2027 55%,#081318),radial-gradient(circle at 80% 15%,rgba(140,220,230,.5),transparent 45%)}
+.p2{background:linear-gradient(150deg,#7fb2d9,#3d6f9e 55%,#24486b)}
+.p3{background:linear-gradient(150deg,#3a3f52,#1d2130 60%,#11141f)}
+.p4{background:linear-gradient(150deg,#8a5a33,#4c3220 60%,#2a1c12)}
+.p5{background:linear-gradient(150deg,#274156,#16242f 60%,#0c141b)}
+.p6{background:linear-gradient(150deg,#5d7a52,#33452c 60%,#1d291a)}
+.work .body{padding:20px 22px 24px}
+.work h3{font-family:var(--serif);font-size:19px;letter-spacing:.05em;margin-bottom:8px}
+.work p{color:var(--paper-dim);font-size:14.5px}
+.work .meta{margin-top:14px;font-size:12.5px;color:var(--gold);letter-spacing:.16em}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.svc .card{border:1px solid var(--line);border-radius:14px;padding:28px 24px;background:var(--ink2)}
+.svc .card .ic{font-family:var(--serif);font-size:30px;color:var(--gold);margin-bottom:14px}
+.svc h3{font-family:var(--serif);font-size:18px;letter-spacing:.06em;margin-bottom:8px}
+.svc p{color:var(--paper-dim);font-size:14.5px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;counter-reset:step}
+.step{padding:26px 22px;border-top:1px solid var(--line)}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--serif);
+  color:var(--cinnabar);font-size:15px;letter-spacing:.2em;display:block;margin-bottom:12px}
+.step h3{font-family:var(--serif);font-size:17px;margin-bottom:6px;letter-spacing:.05em}
+.step p{color:var(--paper-dim);font-size:14px}
+
+/* about + contact */
+.about{background:linear-gradient(180deg,var(--ink),#101318)}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.about p{color:var(--paper-dim);margin-bottom:16px}
+.about p b{color:var(--paper);font-weight:600}
+.contact-card{border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--ink2);align-self:start}
+.contact-card h3{font-family:var(--serif);font-size:19px;letter-spacing:.06em;margin-bottom:6px}
+.contact-card p{font-size:14.5px}
+.contact-links{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.contact-links a{display:flex;justify-content:space-between;align-items:center;min-height:48px;
+  padding:10px 16px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;transition:border-color .2s,color .2s}
+.contact-links a:hover{border-color:var(--gold);color:var(--gold)}
+.contact-links span{color:var(--paper-dim);font-size:13px}
+
+footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--paper-dim);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.work,.btn{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<h1>InkShadow AI</h1>
-<p class="subtitle">AI 短视频作品</p>
-<ul>
-<li>静水秘境大冒险</li>
-<li>风筝上的乘客</li>
-<li>琵琶行·江上闻弦</li>
-</ul>
-</main>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Ink<b>Shadow</b><span class="seal">墨影</span></a>
+    <div class="nav-links">
+      <a href="#works">作品</a>
+      <a href="#services">能做什么</a>
+      <a href="#process">流程</a>
+      <a href="#about">关于</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="vertical">静水深流 · 墨影成片</div>
+  <div class="wrap">
+    <div class="eyebrow">AI 短视频 · 动画短片 · 古风影像</div>
+    <h1>把想象，<br><span class="thin">做成会动的画。</span></h1>
+    <p class="lead">InkShadow AI（墨影）专注 AI 动画短片与中国古典风格影像：从剧本、分镜到成片，一条流水线走完。河马、鳄鱼与小水獭的冒险，和江月、琵琶、芦花的诗意，都在这里。</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="#works">看作品</a>
+      <a class="btn btn-ghost" href="#about">聊聊定制</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>3D 动画</b><span>角色一致性短片</span></div>
+      <div><b>古风影像</b><span>诗词 · 国风歌 · MV</span></div>
+      <div><b>竖屏优先</b><span>抖音 / TikTok / Reels</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">壹</span><h2>作品</h2></div>
+    <p class="sec-sub">每一部都从一句想法开始：先定角色，再写分镜，逐段生成、逐帧检查，最后配乐成片。</p>
+    <div class="works">
+      <article class="work">
+        <div class="poster p1"><span class="tag">3D 动画系列</span><span class="pt">静水秘境大冒险</span></div>
+        <div class="body">
+          <h3>静水秘境大冒险</h3>
+          <p>红背心河马、蓝头巾鳄鱼、戴飞行护目镜的小水獭，还有一只小青蛙。海底灯塔、海底花园、外滩寻光——四人组的冒险一集接一集。</p>
+          <div class="meta">系列短片 · 中文对白</div>
+        </div>
+      </article>
+      <article class="work">
+        <div class="poster p2"><span class="tag">3D 动画短片</span><span class="pt">风筝上的乘客</span></div>
+        <div class="body">
+          <h3>风筝上的乘客</h3>
+          <p>阳光山谷河岸边放风筝，一只瓢虫搭上顺风筝，飞走一圈，又落回河马的鼻尖。30 秒，四个角色，一次小小的远行。</p>
+          <div class="meta">30 秒 · 竖屏 9:16</div>
+        </div>
+      </article>
+      <article class="work">
+        <div class="poster p3"><span class="tag">古风影像</span><span class="pt">琵琶行 · 江上闻弦</span></div>
+        <div class="body">
+          <h3>琵琶行 · 江上闻弦</h3>
+          <p>白居易的诗，江上的夜。把古典诗词做成有画面、有声音的短片，让一千多年前的弦声重新响起来。</p>
+          <div class="meta">诗词影像 · 60 秒</div>
+        </div>
+      </article>
+      <article class="work">
+        <div class="poster p5"><span class="tag">原创国风歌</span><span class="pt">江月归舟</span></div>
+        <div class="body">
+          <h3>江月归舟</h3>
+          <p>词是自己写的，曲是 AI 生成的，女声版与纯音乐版各有两首。江月、归舟、芦花、寒江——一首歌一个画面。</p>
+          <div class="meta">原创词曲 · 女声 / 纯音乐</div>
+        </div>
+      </article>
+      <article class="work">
+        <div class="poster p4"><span class="tag">城市影像</span><span class="pt">外滩寻光记</span></div>
+        <div class="body">
+          <h3>外滩寻光记</h3>
+          <p>四人组走进上海的夜。城市地标与卡通角色同框，60 秒竖屏，把一座城的灯火装进一段冒险。</p>
+          <div class="meta">60 秒 · 竖屏 9:16</div>
+        </div>
+      </article>
+      <article class="work">
+        <div class="poster p6"><span class="tag">更多尝试</span><span class="pt">雪山滑雪 · 冬夜烟花</span></div>
+        <div class="body">
+          <h3>雪山滑雪 · 冬夜烟花</h3>
+          <p>滑雪、冰钓、烟花、竞速——同一个四人组，换个场景就是新的一集。角色不变，世界一直在变。</p>
+          <div class="meta">系列番外 · 环境音 + 配乐</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">贰</span><h2>能做什么</h2></div>
+    <p class="sec-sub">不设类型局限。只要是一段能讲完的故事、一种想留住的气氛，都可以试着做成片。</p>
+    <div class="svc">
+      <div class="card"><div class="ic">画</div><h3>AI 动画短片</h3><p>固定角色、中文对白、竖屏成片。适合系列 IP、儿童故事、品牌吉祥物出演。</p></div>
+      <div class="card"><div class="ic">诗</div><h3>古风 / 诗词影像</h3><p>诗词、节气、山水、非遗——把古典意象做成短视频，配原创国风音乐。</p></div>
+      <div class="card"><div class="ic">城</div><h3>城市与文旅宣传</h3><p>地标、夜景、地方风物，30–90 秒竖屏或横屏，带双语字幕。</p></div>
+      <div class="card"><div class="ic">乐</div><h3>音乐 MV 与歌曲</h3><p>原创词曲生成、纯音乐配乐、歌词 MV，从一首歌到一支片。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">叁</span><h2>怎么做</h2></div>
+    <p class="sec-sub">AI 生成只是其中一环。真正花时间的是把角色定住、把衔接接顺、把每一帧看对。</p>
+    <div class="steps">
+      <div class="step"><h3>剧本与分镜</h3><p>先把故事讲顺：谁出场、说什么、在哪一秒转折。</p></div>
+      <div class="step"><h3>角色定妆</h3><p>参考图定死外形与身高比例，全片不换脸、不换装。</p></div>
+      <div class="step"><h3>逐段生成</h3><p>上一段尾帧接下一段，交界处逐帧核对人物一致性。</p></div>
+      <div class="step"><h3>配音配乐</h3><p>大陆普通话对白，环境音与配乐分开混，字幕用艺术字。</p></div>
+      <div class="step"><h3>验片交付</h3><p>抽帧 + 语音转写双查，手机版先行，母版留档。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">肆</span><h2>关于墨影</h2></div>
+    <div class="about-grid">
+      <div>
+        <p><b>InkShadow AI</b> 是一个人的 AI 影像工作室。喜欢中国古典与古风，也喜欢一群小动物在山谷河岸边闹腾。</p>
+        <p>工具一直在变——生成模型、配音、配乐、剪辑——但标准没变：<b>角色要一致，台词要听清，画面要对得起想象。</b>做好的短片会发在 Facebook、抖音、TikTok 和 X 上。</p>
+        <p>有想做的片子、想讲的故事，或者只是想聊聊 AI 视频怎么做，都欢迎来找我。</p>
+      </div>
+      <div class="contact-card">
+        <h3>联系</h3>
+        <p>定制咨询与合作，私信任意一个平台即可。</p>
+        <div class="contact-links">
+          <a href="https://x.com/Yuan840528" target="_blank" rel="noopener">X（Twitter）<span>@Yuan840528</span></a>
+          <a href="https://www.tiktok.com/@yuanxin56" target="_blank" rel="noopener">TikTok<span>@yuanxin56</span></a>
+          <a href="https://github.com/inkshdowai" target="_blank" rel="noopener">GitHub<span>inkshdowai</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 InkShadow AI · 墨影</span>
+    <span>静水深流，墨影成片。</span>
+  </div>
+</footer>
+
 </body>
 </html>
