@@ -31,7 +31,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @media(max-width:640px){.nav-links{gap:16px;font-size:13px}}
 
 /* hero */
-.hero{position:relative;padding:168px 0 110px;overflow:hidden;
+.hero{position:relative;padding:132px 0 76px;overflow:hidden;
   background:
     radial-gradient(ellipse 70% 50% at 78% 8%,rgba(201,164,92,.14),transparent 60%),
     radial-gradient(ellipse 60% 45% at 8% 90%,rgba(64,96,110,.20),transparent 60%),
@@ -50,7 +50,15 @@ h1 .thin{color:var(--paper-dim)}
 .btn-solid:hover{background:#dcbc77;transform:translateY(-1px)}
 .btn-ghost{border:1px solid var(--line);color:var(--paper)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
-.hero-meta{display:flex;flex-wrap:wrap;gap:36px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-feature{display:block;margin-top:52px;border:1px solid rgba(201,164,92,.4);border-radius:16px;overflow:hidden;
+  background:linear-gradient(120deg,#1d4e5e,#14333f 45%,#0e2129);position:relative;transition:transform .25s,border-color .25s}
+.hero-feature:hover{transform:translateY(-3px);border-color:var(--gold)}
+.hero-feature .hf-inner{padding:34px 36px;background:radial-gradient(circle at 86% 12%,rgba(240,196,110,.4),transparent 42%)}
+.hero-feature .hf-tag{font-size:12px;letter-spacing:.3em;color:var(--gold)}
+.hero-feature .hf-title{font-family:var(--serif);font-size:clamp(30px,5vw,44px);letter-spacing:.12em;margin:10px 0 8px}
+.hero-feature p{color:var(--paper-dim);max-width:640px;font-size:15.5px}
+.hero-feature .hf-meta{margin-top:16px;font-size:13px;color:var(--gold);letter-spacing:.18em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:36px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
 .hero-meta div b{display:block;font-family:var(--serif);font-size:26px;color:var(--paper)}
 .hero-meta div span{font-size:13px;color:var(--paper-dim);letter-spacing:.14em}
 
@@ -141,6 +149,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <a class="btn btn-solid" href="#works">看作品</a>
       <a class="btn btn-ghost" href="#about">聊聊定制</a>
     </div>
+    <a class="hero-feature" href="#works" aria-label="主推作品：飞越上海">
+      <div class="hf-inner">
+        <div class="hf-tag">主推作品 · 城市宣传片</div>
+        <div class="hf-title">飞越上海</div>
+        <p>沿着黄浦江低空飞过：万国建筑群、海关钟楼、东方明珠与陆家嘴三件套。蓝调青配暖金灯火，不要旁白，只要音乐和一座城的心跳。</p>
+        <div class="hf-meta">60 秒 · 横屏 · 纯音乐 →</div>
+      </div>
+    </a>
     <div class="hero-meta">
       <div><b>3D 动画</b><span>角色一致性短片</span></div>
       <div><b>古风影像</b><span>诗词 · 国风歌 · MV</span></div>
