@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InkShadow AI · 墨影 — AI 短视频作品</title>
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="https://inkshdowai.loc.cc/favicon.png">
 <meta name="description" content="InkShadow AI（墨影）：AI 动画短片与古风影像。静水秘境大冒险、风筝上的乘客、琵琶行、江月归舟。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="InkShadow AI · 墨影">
@@ -65,7 +65,7 @@ h1 .thin{color:var(--paper-dim)}
 .btn-ghost{border:1px solid var(--line);color:var(--paper)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
 .hero-feature{display:block;margin-top:52px;border:1px solid rgba(201,164,92,.4);border-radius:16px;overflow:hidden;
-  background:linear-gradient(90deg,rgba(10,24,32,.88),rgba(10,24,32,.55) 55%,rgba(10,24,32,.15)),url('feiyue-shanghai.jpg') center/cover no-repeat;position:relative;transition:transform .25s,border-color .25s}
+  background:linear-gradient(90deg,rgba(10,24,32,.88),rgba(10,24,32,.55) 55%,rgba(10,24,32,.15)),url('https://inkshdowai.loc.cc/feiyue-shanghai.jpg') center/cover no-repeat;position:relative;transition:transform .25s,border-color .25s}
 .hero-feature:hover{transform:translateY(-3px);border-color:var(--gold)}
 .hero-feature .hf-inner{padding:34px 36px}
 .hero-feature .hf-tag{font-size:12px;letter-spacing:.3em;color:var(--gold)}
@@ -98,7 +98,7 @@ h2{font-family:var(--serif);font-size:clamp(28px,4.5vw,40px);font-weight:600;let
 .p4{background:linear-gradient(150deg,#8a5a33,#4c3220 60%,#2a1c12)}
 .p5{background:linear-gradient(150deg,#274156,#16242f 60%,#0c141b)}
 .p6{background:linear-gradient(150deg,#5d7a52,#33452c 60%,#1d291a)}
-.p7{background:linear-gradient(180deg,rgba(10,24,32,.05),rgba(10,24,32,.55)),url('feiyue-shanghai.jpg') center/cover no-repeat}
+.p7{background:linear-gradient(180deg,rgba(10,24,32,.05),rgba(10,24,32,.55)),url('https://inkshdowai.loc.cc/feiyue-shanghai.jpg') center/cover no-repeat}
 .work .body{padding:20px 22px 24px}
 .work h3{font-family:var(--serif);font-size:19px;letter-spacing:.05em;margin-bottom:8px}
 .work p{color:var(--paper-dim);font-size:14.5px}
@@ -137,13 +137,25 @@ h2{font-family:var(--serif);font-size:clamp(28px,4.5vw,40px);font-weight:600;let
 footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--paper-dim);font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.work,.btn{transition:none}}
+
+/* motion preview */
+.hero .vertical{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(0);opacity:.75}to{transform:translateY(26px);opacity:1}}
+.hero-feature{isolation:isolate}
+.hero-feature::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(236,229,216,.16) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 6s ease-in-out 1.2s infinite}
+@keyframes sweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.work .poster .pt{transition:transform .45s cubic-bezier(.2,.7,.2,1),letter-spacing .45s}
+.work:hover .poster .pt{transform:translateY(-4px);letter-spacing:.16em}
+.svc .card{transition:transform .3s,border-color .3s}
+.svc .card:hover{transform:translateY(-4px);border-color:rgba(201,164,92,.45)}
+@media (prefers-reduced-motion:reduce){.hero .vertical,.hero-feature::after{animation:none}}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top"><img src="logo.png" alt="InkShadow 墨影影像"></a>
+    <a class="logo" href="#top"><img src="https://inkshdowai.loc.cc/logo.png" alt="InkShadow 墨影影像"></a>
     <div class="nav-links">
       <a href="#works">作品</a>
       <a href="#services">能做什么</a>
@@ -300,5 +312,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </footer>
 
+
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.anime) return;
+  anime.timeline({easing:'easeOutCubic'})
+    .add({targets:'.eyebrow',opacity:[0,1],translateY:[14,0],duration:650})
+    .add({targets:'h1',opacity:[0,1],translateY:[26,0],duration:850},'-=380')
+    .add({targets:'.lead, .cta-row',opacity:[0,1],translateY:[18,0],duration:700,delay:anime.stagger(120)},'-=480')
+    .add({targets:'.hero-feature',opacity:[0,1],translateY:[30,0],scale:[.985,1],duration:900},'-=420')
+    .add({targets:'.hero-meta > div',opacity:[0,1],translateY:[16,0],duration:600,delay:anime.stagger(110)},'-=520');
+  var targets=document.querySelectorAll('.sec-head,.sec-sub,.work,.svc .card,.step,.about-grid > div');
+  targets.forEach(function(el){el.style.opacity='0';});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      io.unobserve(e.target);
+      anime({targets:e.target,opacity:[0,1],translateY:[26,0],duration:750,easing:'easeOutCubic'});
+    });
+  },{threshold:.12});
+  targets.forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
