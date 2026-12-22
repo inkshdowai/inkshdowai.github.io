@@ -55,7 +55,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @media(max-width:760px){.hero .vertical{display:none}}
 .eyebrow{color:var(--gold);letter-spacing:.42em;font-size:13px;margin-bottom:22px}
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,7.5vw,76px);line-height:1.18;letter-spacing:.04em}
-h1 .thin{color:var(--paper-dim)}
+h1 .thin{background:linear-gradient(110deg,#8a6d2f 20%,#d4af37 38%,#fff6d5 50%,#d4af37 62%,#8a6d2f 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:metalshine 3.5s linear infinite}
+  @keyframes metalshine{to{background-position:-200% 0}}
+  @media (prefers-reduced-motion:reduce){h1 .thin{animation:none}}
 .hero p.lead{margin-top:26px;max-width:560px;color:var(--paper-dim);font-size:17px}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 28px;border-radius:999px;
